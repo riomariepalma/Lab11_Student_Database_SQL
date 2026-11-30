@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SQLite Student Database Activity</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">PYTHON + SQLITE</p>
+    <h1>Student Database Activity</h1>
+    <p class="subtitle">Run the 20 SQL exercises from the Data and Observation section.</p>
+  </div>
+</header>
+<main class="wrap">
+  <section class="panel">
+    <div class="panel-heading">
+      <div><h2>Run an SQL activity</h2><p>Select an exercise, then click Run Query.</p></div>
+      <form method="post" action="/reset">
+        <button class="secondary" type="submit">Reset sample data</button>
+      </form>
+    </div>
+    <form method="post" class="controls">
+      <label for="query_no">Activity number</label>
+      <select name="query_no" id="query_no">
+        {% for n, title in titles.items() %}
+          <option value="{{ n }}" {% if selected|int == n %}selected{% endif %}>{{ "%02d"|format(n) }} — {{ title }}</option>
+        {% endfor %}
+      </select>
+      <label for="keyword">Search keyword (used for Activity 13)</label>
+      <input id="keyword" name="keyword" value="{{ keyword }}" placeholder="e.g. John">
+      <button type="submit">Run Query</button>
+    </form>
+    {% if result %}<div class="success">{{ result }}</div>{% endif %}
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    {% if columns %}
+      <h3>Actual output</h3>
+      {% if rows %}
+      <div class="table-scroll"><table>
+        <thead><tr>{% for col in columns %}<th>{{ col }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for row in rows %}<tr>{% for col in columns %}<td>{{ row[col] if row[col] is not none else "NULL" }}</td>{% endfor %}</tr>{% endfor %}</tbody>
+      </table></div>
+      {% else %}<p class="muted">The query ran successfully but returned no records.</p>{% endif %}
+    {% endif %}
+  </section>
+
+  <section class="panel">
+    <h2>Sample student records</h2>
+    <p class="note">The sample data uses the names requested. Repeated names represent separate records with different row IDs. BS ME is intentionally absent from the courses table so the LEFT JOIN and missing-course exercises can be demonstrated.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Row ID</th><th>Full name</th><th>Course</th><th>Year level</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>John Price</td><td>BS CE</td><td>4</td></tr>
+        <tr><td>2</td><td>Kate Laswell</td><td>BS CE</td><td>2</td></tr>
+        <tr><td>3</td><td>Simon Riley</td><td>BS ECE</td><td>4</td></tr>
+        <tr><td>4</td><td>Peter James Cruz</td><td>BS CpE</td><td>3</td></tr>
+        <tr><td>5</td><td>Joe Graves</td><td>BS ME</td><td>4</td></tr>
+        <tr><td>6</td><td>Mark Anthony Lee</td><td>BS CpE</td><td>2</td></tr>
+        <tr><td>7</td><td>John Price</td><td>BS CE</td><td>2</td></tr>
+        <tr><td>8</td><td>Joseph Dunn</td><td>BS ECE</td><td>1</td></tr>
+        <tr><td>9</td><td>Kate Laswell</td><td>BS CpE</td><td>1</td></tr>
+        <tr><td>10</td><td>Peter James Cruz</td><td>BS CE</td><td>3</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <section class="panel">
+    <h2>How to run in VS Code</h2>
+    <ol>
+      <li>Extract the ZIP file into a folder.</li>
+      <li>Open that folder in Visual Studio Code.</li>
+      <li>Open Terminal → New Terminal.</li>
+      <li>Run <code>py -m venv .venv</code></li>
+      <li>Activate it with <code>.venv\\Scripts\\activate</code></li>
+      <li>Install Flask using <code>pip install -r requirements.txt</code></li>
+      <li>Start the app using <code>python app.py</code></li>
+      <li>Open <code>http://127.0.0.1:5000</code> in your browser.</li>
+    </ol>
+  </section>
+</main>
+<footer><div class="wrap">SQLite Student Database Activity · Flask demonstration project</div></footer>
+</body>
+</html>
